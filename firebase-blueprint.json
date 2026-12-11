@@ -1,0 +1,360 @@
+{
+  "entities": {
+    "UserWorkspace": {
+      "title": "UserWorkspace",
+      "description": "User preferences, resume positions, and routine plan summary.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "uiLanguage": {
+          "type": "string",
+          "enum": ["en", "bn"]
+        },
+        "theme": {
+          "type": "string",
+          "enum": ["light", "dark", "sepia", "system"]
+        },
+        "onboardingCompleted": { "type": "boolean" },
+        "analyticsOptIn": { "type": "boolean" },
+        "cloudSyncEnabled": { "type": "boolean" },
+        "settings": { "type": "object" },
+        "lastRead": { "type": "object" },
+        "lastListened": { "type": "object" },
+        "routine": { "type": "object" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "uiLanguage", "theme", "createdAt", "updatedAt"]
+    },
+    "Bookmark": {
+      "title": "Bookmark",
+      "description": "A bookmarked Quranic ayah.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "verseKey": { "type": "string", "maxLength": 16, "pattern": "^[0-9]{1,3}:[0-9]{1,3}$" },
+        "surahId": { "type": "integer" },
+        "ayahNumber": { "type": "integer" },
+        "surahName": { "type": "string", "maxLength": 100 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "verseKey", "surahId", "ayahNumber", "surahName", "createdAt"]
+    },
+    "Highlight": {
+      "title": "Highlight",
+      "description": "A color highlight on a Quranic ayah.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "verseKey": { "type": "string", "maxLength": 16, "pattern": "^[0-9]{1,3}:[0-9]{1,3}$" },
+        "surahId": { "type": "integer" },
+        "ayahNumber": { "type": "integer" },
+        "color": { "type": "string", "enum": ["emerald", "amber", "sky", "rose"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "verseKey", "surahId", "ayahNumber", "color", "createdAt", "updatedAt"]
+    },
+    "AyahNote": {
+      "title": "AyahNote",
+      "description": "A personal reflection note attached to an ayah.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "verseKey": { "type": "string", "maxLength": 16, "pattern": "^[0-9]{1,3}:[0-9]{1,3}$" },
+        "surahId": { "type": "integer" },
+        "ayahNumber": { "type": "integer" },
+        "text": { "type": "string", "minLength": 1, "maxLength": 2000 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "verseKey", "surahId", "ayahNumber", "text", "createdAt", "updatedAt"]
+    },
+    "ReadLaterItem": {
+      "title": "ReadLaterItem",
+      "description": "Ayah saved for later deep study or marked as understood.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "verseKey": { "type": "string", "maxLength": 16, "pattern": "^[0-9]{1,3}:[0-9]{1,3}$" },
+        "surahId": { "type": "integer" },
+        "ayahNumber": { "type": "integer" },
+        "surahName": { "type": "string", "maxLength": 100 },
+        "status": { "type": "string", "enum": ["read_later", "understood"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "verseKey", "surahId", "ayahNumber", "surahName", "status", "createdAt", "updatedAt"]
+    },
+    "RoutineLog": {
+      "title": "RoutineLog",
+      "description": "Daily completion record for a reading routine.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "dateKey": { "type": "string", "maxLength": 16, "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$" },
+        "unitsCompleted": { "type": "integer" },
+        "planType": { "type": "string", "enum": ["khatam_30", "ramadan", "custom_pages", "custom_ayahs"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "dateKey", "unitsCompleted", "planType", "createdAt"]
+    },
+    "ErrorReport": {
+      "title": "ErrorReport",
+      "description": "User-submitted translation, text, or source-reliability-level error report for an ayah or source.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "verseKey": { "type": "string", "maxLength": 16, "pattern": "^[0-9]{1,3}:[0-9]{1,3}$" },
+        "translationId": { "type": "integer" },
+        "description": { "type": "string", "minLength": 5, "maxLength": 1000 },
+        "status": { "type": "string", "enum": ["submitted"] },
+        "reportKind": { "type": "string", "enum": ["text_error", "wrong_level"] },
+        "sourceId": { "type": "string", "maxLength": 128 },
+        "sourceTitle": { "type": "string", "maxLength": 200 },
+        "reportedLevel": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "verseKey", "translationId", "description", "status", "createdAt"]
+    },
+    "ScholarlySource": {
+      "title": "ScholarlySource",
+      "description": "Admin-reviewed scholarly source metadata and reliability level (1-5).",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "title_ar": { "type": "string", "maxLength": 300 },
+        "title_en": { "type": "string", "minLength": 1, "maxLength": 300 },
+        "author": { "type": "string", "minLength": 1, "maxLength": 200 },
+        "authorEra": { "type": "string", "maxLength": 120 },
+        "language": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "languageCode": { "type": "string", "minLength": 2, "maxLength": 12 },
+        "type": { "type": "string", "enum": ["quran", "hadith", "tafsir", "asbab"] },
+        "level": { "type": ["integer", "null"] },
+        "levelReason": { "type": "string", "maxLength": 1000 },
+        "reviewedBy": { "type": "string", "maxLength": 160 },
+        "lastReviewedDate": { "type": "string", "maxLength": 32 },
+        "license": { "type": "string", "maxLength": 200 },
+        "apiOrUrl": { "type": "string", "maxLength": 500 },
+        "version": { "type": "string", "maxLength": 80 },
+        "provider": { "type": "string", "enum": ["quran_com", "spa5k", "hadith_api", "asbab_dataset"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "title_ar", "title_en", "author", "language", "languageCode", "type", "levelReason", "reviewedBy", "lastReviewedDate", "license", "apiOrUrl", "version", "provider", "createdAt", "updatedAt"]
+    },
+    "BlockedUser": {
+      "title": "BlockedUser",
+      "description": "A Qari or user blocked by the account owner.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "blockedUserId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "blockedUserId", "createdAt"]
+    },
+    "QiratProfile": {
+      "title": "QiratProfile",
+      "description": "Public Qari/Reviewer profile without PII.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "displayName": { "type": "string", "minLength": 1, "maxLength": 60 },
+        "bio": { "type": "string", "maxLength": 300 },
+        "isVerifiedQari": { "type": "boolean" },
+        "isVerifiedReviewer": { "type": "boolean" },
+        "followersCount": { "type": "integer" },
+        "totalViews": { "type": "integer" },
+        "totalUploads": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "displayName", "isVerifiedQari", "isVerifiedReviewer", "followersCount", "totalViews", "totalUploads", "createdAt", "updatedAt"]
+    },
+    "QiratVideo": {
+      "title": "QiratVideo",
+      "description": "A short-form Quran recitation clip of 5 to 10 ayahs.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "qariName": { "type": "string", "minLength": 1, "maxLength": 60 },
+        "surahId": { "type": "integer" },
+        "surahName": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "startAyah": { "type": "integer" },
+        "endAyah": { "type": "integer" },
+        "mediaType": { "type": "string", "enum": ["video", "audio"] },
+        "mediaUrl": { "type": "string", "minLength": 10, "maxLength": 1000 },
+        "backdropTheme": { "type": "string", "enum": ["camera", "nature_forest", "plain_parchment", "night_slate", "ayah_focus"] },
+        "durationSec": { "type": "integer" },
+        "status": { "type": "string", "enum": ["active", "flagged", "removed"] },
+        "voiceRatingSum": { "type": "integer" },
+        "voiceRatingCount": { "type": "integer" },
+        "correctnessRatingSum": { "type": "integer" },
+        "correctnessRatingCount": { "type": "integer" },
+        "viewsCount": { "type": "integer" },
+        "completionsCount": { "type": "integer" },
+        "likesCount": { "type": "integer" },
+        "sharesCount": { "type": "integer" },
+        "mistakesCount": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "qariName", "surahId", "surahName", "startAyah", "endAyah", "mediaType", "mediaUrl", "backdropTheme", "durationSec", "status", "createdAt", "updatedAt"]
+    },
+    "QiratRating": {
+      "title": "QiratRating",
+      "description": "Viewer rating splitting Voice and Correctness scores (1-5).",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "videoId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "voiceRating": { "type": "integer" },
+        "correctnessRating": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "videoId", "voiceRating", "correctnessRating", "createdAt", "updatedAt"]
+    },
+    "QiratLike": {
+      "title": "QiratLike",
+      "description": "A viewer like marker on a Qirat clip.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "videoId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "videoId", "createdAt"]
+    },
+    "QiratComment": {
+      "title": "QiratComment",
+      "description": "A respectful viewer comment on a Qirat recitation.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "videoId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "authorName": { "type": "string", "minLength": 1, "maxLength": 60 },
+        "text": { "type": "string", "minLength": 1, "maxLength": 500 },
+        "status": { "type": "string", "enum": ["active", "flagged", "removed"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "videoId", "authorName", "text", "status", "createdAt"]
+    },
+    "QiratMistakeReport": {
+      "title": "QiratMistakeReport",
+      "description": "Viewer report noting ayah number and timestamp of a recitation mistake.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "videoId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ayahNumber": { "type": "integer" },
+        "timestampSec": { "type": "integer" },
+        "description": { "type": "string", "minLength": 5, "maxLength": 600 },
+        "status": { "type": "string", "enum": ["open", "resolved", "dismissed"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "videoId", "ayahNumber", "timestampSec", "description", "status", "createdAt"]
+    },
+    "QiratReviewerNote": {
+      "title": "QiratReviewerNote",
+      "description": "Verified Reviewer correction note attached to a recitation clip.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "reviewerName": { "type": "string", "minLength": 1, "maxLength": 60 },
+        "videoId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ayahNumber": { "type": "integer" },
+        "timestampSec": { "type": "integer" },
+        "note": { "type": "string", "minLength": 5, "maxLength": 800 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "reviewerName", "videoId", "ayahNumber", "timestampSec", "note", "createdAt"]
+    },
+    "QiratFollow": {
+      "title": "QiratFollow",
+      "description": "Follow relationship between viewer and Qari.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "qariId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "qariId", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserWorkspace" },
+      "description": "Primary user preferences, resume positions, and routine configuration."
+    },
+    "/users/{userId}/bookmarks/{bookmarkId}": {
+      "schema": { "$ref": "#/entities/Bookmark" },
+      "description": "User bookmarks scoped to userId."
+    },
+    "/users/{userId}/highlights/{highlightId}": {
+      "schema": { "$ref": "#/entities/Highlight" },
+      "description": "User ayah highlights scoped to userId."
+    },
+    "/users/{userId}/notes/{noteId}": {
+      "schema": { "$ref": "#/entities/AyahNote" },
+      "description": "User personal ayah notes scoped to userId."
+    },
+    "/users/{userId}/readLater/{itemId}": {
+      "schema": { "$ref": "#/entities/ReadLaterItem" },
+      "description": "Ayahs marked as Read later or Understood scoped to userId."
+    },
+    "/users/{userId}/routineLogs/{logId}": {
+      "schema": { "$ref": "#/entities/RoutineLog" },
+      "description": "User daily routine completion logs scoped to userId."
+    },
+    "/users/{userId}/errorReports/{reportId}": {
+      "schema": { "$ref": "#/entities/ErrorReport" },
+      "description": "User-submitted ayah error reports scoped to userId."
+    },
+    "/users/{userId}/blockedUsers/{blockedId}": {
+      "schema": { "$ref": "#/entities/BlockedUser" },
+      "description": "Users blocked by userId."
+    },
+    "/sources/{sourceId}": {
+      "schema": { "$ref": "#/entities/ScholarlySource" },
+      "description": "Scholar-reviewed source reliability levels readable by everyone and editable only by admins."
+    },
+    "/qiratProfiles/{userId}": {
+      "schema": { "$ref": "#/entities/QiratProfile" },
+      "description": "Public Qari and Verified Reviewer profiles."
+    },
+    "/qiratVideos/{videoId}": {
+      "schema": { "$ref": "#/entities/QiratVideo" },
+      "description": "Short-form 5 to 10 ayah Qirat recitation videos."
+    },
+    "/qiratVideos/{videoId}/ratings/{raterId}": {
+      "schema": { "$ref": "#/entities/QiratRating" },
+      "description": "Voice & Correctness viewer ratings per video."
+    },
+    "/qiratVideos/{videoId}/likes/{likerId}": {
+      "schema": { "$ref": "#/entities/QiratLike" },
+      "description": "Viewer likes per video."
+    },
+    "/qiratVideos/{videoId}/comments/{commentId}": {
+      "schema": { "$ref": "#/entities/QiratComment" },
+      "description": "Respectful viewer comments per video."
+    },
+    "/qiratVideos/{videoId}/mistakeReports/{reportId}": {
+      "schema": { "$ref": "#/entities/QiratMistakeReport" },
+      "description": "Ayah/timestamp mistake reports per video."
+    },
+    "/qiratVideos/{videoId}/reviewerNotes/{noteId}": {
+      "schema": { "$ref": "#/entities/QiratReviewerNote" },
+      "description": "Verified Reviewer scholarly correction notes."
+    },
+    "/qiratFollows/{followId}": {
+      "schema": { "$ref": "#/entities/QiratFollow" },
+      "description": "Follow relationships keyed by follower and Qari."
+    }
+  }
+}

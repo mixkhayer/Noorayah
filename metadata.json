@@ -1,0 +1,8 @@
+{
+  "name": "Noorayah",
+  "description": "A free, calm, installable PWA for reading and listening to the Holy Quran with native translations, offline caching, reading routines, and cross-device sync.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

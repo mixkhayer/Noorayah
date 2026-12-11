@@ -1,0 +1,200 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --bg-canvas: #f8f7f3;
+  --bg-surface: #ffffff;
+  --bg-subtle: #f1efe7;
+  --text-primary: #14221d;
+  --text-secondary: #4a5c55;
+  --text-muted: #677871;
+  --border-hairline: #e2dfd5;
+  --accent-primary: #0f5c4d;
+  --accent-primary-hover: #0b473b;
+  --accent-soft: #e6f2ee;
+  --accent-text: #0c4d40;
+  color-scheme: light;
+}
+
+.dark {
+  --bg-canvas: #0d1412;
+  --bg-surface: #141f1c;
+  --bg-subtle: #1b2a26;
+  --text-primary: #eef4f1;
+  --text-secondary: #b7c9c2;
+  --text-muted: #8ea59c;
+  --border-hairline: #253832;
+  --accent-primary: #2b8a75;
+  --accent-primary-hover: #36a189;
+  --accent-soft: #17342c;
+  --accent-text: #7cd4be;
+  color-scheme: dark;
+}
+
+.sepia {
+  --bg-canvas: #f4ecd8;
+  --bg-surface: #fbf6e9;
+  --bg-subtle: #ebe1c8;
+  --text-primary: #2d2217;
+  --text-secondary: #594734;
+  --text-muted: #76614a;
+  --border-hairline: #dfd2b5;
+  --accent-primary: #1a5c4a;
+  --accent-primary-hover: #14483a;
+  --accent-soft: #e5eadc;
+  --accent-text: #165141;
+  color-scheme: light;
+}
+
+html,
+body {
+  background-color: var(--bg-canvas);
+  color: var(--text-primary);
+  font-family: "Plus Jakarta Sans", "Noto Sans Bengali", system-ui, -apple-system, sans-serif;
+  transition: background-color 180ms cubic-bezier(0.16, 1, 0.3, 1), color 180ms cubic-bezier(0.16, 1, 0.3, 1);
+  overscroll-behavior-y: contain;
+  scroll-behavior: smooth;
+}
+
+/* Native app experience: hide browser scrollbars while keeping wheel/touch/keyboard scroll */
+html,
+body,
+* {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+*::-webkit-scrollbar {
+  display: none;
+  width: 0;
+  height: 0;
+}
+
+.font-arabic-uthmani {
+  font-family: "Amiri Quran", "Scheherazade New", serif;
+  font-feature-settings: "kern" 1, "liga" 1, "calt" 1;
+}
+
+.font-arabic-indopak {
+  font-family: "Scheherazade New", "Amiri Quran", serif;
+  font-feature-settings: "kern" 1, "liga" 1, "calt" 1;
+}
+
+.font-bengali {
+  font-family: "Noto Sans Bengali", "Plus Jakarta Sans", sans-serif;
+}
+
+/* Tajweed coloring for Quran.com text_uthmani_tajweed */
+tajweed.ham_wasl,
+.ham_wasl {
+  color: #888888;
+}
+tajweed.laam_shamsiyah,
+.laam_shamsiyah {
+  color: #6b7280;
+}
+tajweed.madda_normal,
+.madda_normal {
+  color: #0284c7;
+}
+tajweed.madda_permissible,
+.madda_permissible {
+  color: #2563eb;
+}
+tajweed.madda_necessary,
+.madda_necessary {
+  color: #b91c1c;
+}
+tajweed.madda_obligatory,
+.madda_obligatory {
+  color: #dc2626;
+}
+tajweed.ghunnah,
+.ghunnah {
+  color: #059669;
+}
+tajweed.ikhafa,
+.ikhafa,
+tajweed.ikhafa_shafawi,
+.ikhafa_shafawi {
+  color: #d97706;
+}
+tajweed.idgham_ghunnah,
+.idgham_ghunnah,
+tajweed.idgham_shafawi,
+.idgham_shafawi {
+  color: #0d9488;
+}
+tajweed.idgham_wo_ghunnah,
+.idgham_wo_ghunnah {
+  color: #64748b;
+}
+tajweed.qalqalah,
+.qalqalah {
+  color: #7c3aed;
+}
+tajweed.iqlab,
+.iqlab {
+  color: #0891b2;
+}
+.dark tajweed.madda_normal,
+.dark .madda_normal {
+  color: #38bdf8;
+}
+.dark tajweed.madda_permissible,
+.dark .madda_permissible {
+  color: #60a5fa;
+}
+.dark tajweed.ghunnah,
+.dark .ghunnah {
+  color: #34d399;
+}
+.dark tajweed.ikhafa,
+.dark .ikhafa {
+  color: #fbbf24;
+}
+.dark tajweed.qalqalah,
+.dark .qalqalah {
+  color: #a78bfa;
+}
+
+/* Official Google Sign-In button styling */
+.gsi-material-button {
+  user-select: none;
+  background-color: #ffffff;
+  border: 1px solid #747775;
+  border-radius: 8px;
+  color: #1f1f1f;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: "Plus Jakarta Sans", system-ui, sans-serif;
+  font-size: 14px;
+  font-weight: 500;
+  height: 44px;
+  padding: 0 16px;
+  position: relative;
+  transition: background-color 150ms ease, box-shadow 150ms ease;
+}
+.gsi-material-button:hover {
+  background-color: #f8f9fa;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.12);
+}
+.gsi-material-button-content-wrapper {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.gsi-material-button-icon {
+  height: 18px;
+  width: 18px;
+  flex-shrink: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

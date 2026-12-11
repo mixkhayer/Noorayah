@@ -1,0 +1,54 @@
+{
+  "packageId": "app.noorayah.quran",
+  "host": "YOUR_PRODUCTION_DOMAIN_HERE",
+  "name": "Noorayah",
+  "launcherName": "Noorayah",
+  "display": "standalone",
+  "themeColor": "#0F5C4D",
+  "themeColorDark": "#0A3F35",
+  "navigationColor": "#F7F5EE",
+  "navigationColorDark": "#0F1412",
+  "navigationDividerColor": "#E1DED2",
+  "navigationDividerColorDark": "#1E2623",
+  "backgroundColor": "#F7F5EE",
+  "enableNotifications": true,
+  "startUrl": "/",
+  "iconUrl": "https://YOUR_PRODUCTION_DOMAIN_HERE/pwa-512x512.png",
+  "maskableIconUrl": "https://YOUR_PRODUCTION_DOMAIN_HERE/pwa-maskable-512x512.png",
+  "splashScreenFadeOutDuration": 300,
+  "signingKey": {
+    "path": "./android.keystore",
+    "alias": "noorayah-upload"
+  },
+  "appVersionName": "1.0.0",
+  "appVersionCode": 1,
+  "shortcuts": [
+    {
+      "name": "Read Quran",
+      "shortName": "Read",
+      "url": "https://YOUR_PRODUCTION_DOMAIN_HERE/?tab=read",
+      "chosenIconUrl": "https://YOUR_PRODUCTION_DOMAIN_HERE/pwa-192x192.png"
+    },
+    {
+      "name": "Listen",
+      "shortName": "Listen",
+      "url": "https://YOUR_PRODUCTION_DOMAIN_HERE/?tab=listen",
+      "chosenIconUrl": "https://YOUR_PRODUCTION_DOMAIN_HERE/pwa-192x192.png"
+    },
+    {
+      "name": "Routine",
+      "shortName": "Routine",
+      "url": "https://YOUR_PRODUCTION_DOMAIN_HERE/?tab=routine",
+      "chosenIconUrl": "https://YOUR_PRODUCTION_DOMAIN_HERE/pwa-192x192.png"
+    }
+  ],
+  "generatorApp": "bubblewrap-cli",
+  "fallbackType": "customtabs",
+  "features": {
+    "locationDelegation": {
+      "enabled": true
+    }
+  },
+  "orientation": "default",
+  "minSdkVersion": 21
+}
