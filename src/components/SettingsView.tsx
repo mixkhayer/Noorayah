@@ -34,6 +34,7 @@ import {
 import { LegalModals, type LegalTab } from './LegalModals';
 import { PWAInstallButton } from './PWAInstallButton';
 import { WorkspaceHubSection } from './WorkspaceHubSection';
+import { PlayStoreReadinessPanel } from './PlayStoreReadinessPanel';
 
 export const SettingsView: React.FC = () => {
   const {
@@ -665,6 +666,10 @@ export const SettingsView: React.FC = () => {
         </div>
 
         <WorkspaceHubSection />
+
+        <div className="pt-4">
+          <PlayStoreReadinessPanel />
+        </div>
       </section>
 
       {/* Privacy, Backup & Account Data */}

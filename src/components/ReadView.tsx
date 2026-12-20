@@ -96,6 +96,7 @@ export const ReadView: React.FC = () => {
     updateSettings,
     playSurahAyah,
     toggleBookmark,
+    audioState,
   } = useApp();
 
   const t = getUiStrings(workspace.uiLanguage);
@@ -245,6 +246,25 @@ export const ReadView: React.FC = () => {
     workspace.settings.readingViewMode,
     updateSettings,
     clearTargetScrollAyah,
+  ]);
+
+  useEffect(() => {
+    if (!audioState.isPlaying || audioState.surahId !== selectedSurahId) return;
+    const neededPage = Math.max(1, Math.ceil(audioState.ayahNumber / 50));
+    if (workspace.settings.readingViewMode === 'ayah' && chapterPage === neededPage && !versesLoading) {
+      const el = document.getElementById(`ayah-${selectedSurahId}-${audioState.ayahNumber}`);
+      if (el) {
+        el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }
+    }
+  }, [
+    audioState.isPlaying,
+    audioState.surahId,
+    audioState.ayahNumber,
+    selectedSurahId,
+    chapterPage,
+    versesLoading,
+    workspace.settings.readingViewMode,
   ]);
 
   const handleRunSearch = async (e: React.FormEvent) => {
@@ -742,16 +762,30 @@ export const ReadView: React.FC = () => {
                   workspace.settings.scriptStyle === 'uthmani' &&
                   Boolean(v.text_uthmani_tajweed);
 
+                const isPlayingThisAyah =
+                  audioState.isPlaying &&
+                  audioState.surahId === surahId &&
+                  audioState.ayahNumber === ayahNumber;
+
+                const cardClass = isPlayingThisAyah
+                  ? 'border-emerald-500/80 bg-emerald-50/70 dark:bg-emerald-950/40 shadow-lg ring-2 ring-emerald-500/30'
+                  : highlight
+                  ? HIGHLIGHT_CLASSES[highlight.color]
+                  : 'border-[var(--border-hairline)] bg-[var(--bg-surface)]';
+
                 return (
                   <article
                     key={v.verse_key}
                     id={`ayah-${surahId}-${ayahNumber}`}
-                    className={`rounded-2xl border p-5 transition-colors ${
-                      highlight
-                        ? HIGHLIGHT_CLASSES[highlight.color]
-                        : 'border-[var(--border-hairline)] bg-[var(--bg-surface)]'
-                    }`}
+                    className={`rounded-2xl border p-5 transition-all ${cardClass}`}
                   >
+                    {isPlayingThisAyah && (
+                      <div className="mb-3 inline-flex items-center gap-2 rounded-xl bg-emerald-500/15 px-3 py-1 text-xs font-semibold text-emerald-700 dark:text-emerald-300 animate-pulse">
+                        <span className="h-2 w-2 rounded-full bg-emerald-500 animate-ping" />
+                        <span>NOW PLAYING · বর্তমানে পঠিত হচ্ছে</span>
+                      </div>
+                    )}
+
                     {/* Top Row: Reference + Non-overlapping Controls */}
                     <div className="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-[var(--border-hairline)]">
                       <span className="text-xs font-semibold text-[var(--accent-text)] tabular-nums">
@@ -953,6 +987,43 @@ export const ReadView: React.FC = () => {
           />
         </Suspense>
       )}
+
+      {/* Sticky Floating Reader Dock for uninterrupted scrolling & quick access */}
+      <div className="fixed bottom-16 left-4 right-4 z-40 mx-auto max-w-xl rounded-2xl border border-[var(--border-hairline)] bg-[var(--bg-surface)]/95 p-3 shadow-2xl backdrop-blur-md flex items-center justify-between gap-3 md:bottom-6">
+        <div className="flex items-center gap-2.5 min-w-0">
+          <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[var(--accent-soft)] text-[var(--accent-text)] font-bold text-xs">
+            {selectedSurahId}
+          </div>
+          <div className="min-w-0">
+            <p className="text-xs font-semibold text-[var(--text-primary)] truncate">
+              {activeChapter?.name_simple || `Surah ${selectedSurahId}`}
+            </p>
+            <p className="text-[10px] text-[var(--text-muted)] truncate">
+              {audioState.isPlaying && audioState.surahId === selectedSurahId
+                ? `Playing Ayah ${audioState.ayahNumber}`
+                : activeChapter?.translated_name.name}
+            </p>
+          </div>
+        </div>
+
+        <div className="flex items-center gap-1.5 shrink-0">
+          <button
+            type="button"
+            onClick={() => void playSurahAyah(selectedSurahId, 1)}
+            className="inline-flex min-h-[38px] items-center gap-1 rounded-xl bg-[var(--accent-primary)] px-3 text-xs font-medium text-white hover:bg-[var(--accent-primary-hover)] shadow-sm"
+          >
+            <Play className="h-3.5 w-3.5" aria-hidden="true" />
+            <span>Play Surah</span>
+          </button>
+          <button
+            type="button"
+            onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
+            className="inline-flex min-h-[38px] items-center gap-1 rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-canvas)] px-3 text-xs font-medium text-[var(--text-primary)] hover:bg-[var(--bg-subtle)]"
+          >
+            <span>↑ Top</span>
+          </button>
+        </div>
+      </div>
     </div>
   );
 };

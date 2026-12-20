@@ -164,7 +164,8 @@ export function subscribeAuth(
 
 export async function signInWithGoogle(extraScopes: string[] = []): Promise<{ user: User; accessToken: string | null }> {
   const provider = new GoogleAuthProvider();
-  const scopesToRequest = Array.from(new Set([...BASE_WORKSPACE_SCOPES, ...extraScopes]));
+  // Do not include BASE_WORKSPACE_SCOPES in standard sign-in to avoid Google unverified app warning
+  const scopesToRequest = Array.from(new Set([...extraScopes]));
   for (const s of scopesToRequest) {
     provider.addScope(s);
   }
@@ -227,12 +228,8 @@ export async function authorizeWorkspaceScopes(scopes: string[]): Promise<string
 export async function linkGoogleToCurrentAccount(): Promise<User> {
   if (!auth.currentUser) throw new Error('Must be signed in first');
   const provider = new GoogleAuthProvider();
-  BASE_WORKSPACE_SCOPES.forEach((s) => provider.addScope(s));
+  // Do not add BASE_WORKSPACE_SCOPES to prevent Google unverified app warning screen
   const result = await linkWithPopup(auth.currentUser, provider);
-  const credential = GoogleAuthProvider.credentialFromResult(result);
-  if (credential?.accessToken) {
-    setCachedToken(credential.accessToken, BASE_WORKSPACE_SCOPES);
-  }
   return result.user;
 }
 

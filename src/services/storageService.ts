@@ -31,6 +31,7 @@ import type {
   ErrorReportItem,
   GuestWorkspace,
   HighlightItem,
+  OfflineMutationItem,
   OfflineSurahAudioMeta,
   ReadLaterItem,
   RoutineLogItem,
@@ -40,6 +41,7 @@ const LOCAL_WORKSPACE_KEY = 'noorayah_workspace_v1';
 const OFFLINE_AUDIO_META_KEY = 'noorayah_offline_audio_meta_v1';
 const AUDIO_QUEUE_KEY = 'noorayah_audio_queue_v1';
 const TRANSLATION_VOICE_KEY = 'noorayah_translation_voice_v1';
+const OFFLINE_MUTATION_QUEUE_KEY = 'noorayah_offline_mutation_queue_v1';
 const AUDIO_CACHE_NAME = 'noorayah-surah-audio-v1';
 
 export function createDefaultWorkspace(): GuestWorkspace {
@@ -864,5 +866,93 @@ export const storageService = {
     }
 
     return this.getCacheStorageBreakdown();
+  },
+
+  // --- Offline Mutation Queue & Seamless Sync ---
+  getOfflineMutationQueue(): OfflineMutationItem[] {
+    try {
+      const raw = window.localStorage.getItem(OFFLINE_MUTATION_QUEUE_KEY);
+      if (!raw) return [];
+      const parsed = JSON.parse(raw);
+      return Array.isArray(parsed) ? parsed : [];
+    } catch {
+      return [];
+    }
+  },
+
+  saveOfflineMutationQueue(queue: OfflineMutationItem[]): void {
+    try {
+      window.localStorage.setItem(OFFLINE_MUTATION_QUEUE_KEY, JSON.stringify(queue.slice(-200)));
+    } catch {
+      // Ignore quota errors
+    }
+  },
+
+  queueOfflineMutation(action: OfflineMutationItem['action'], uid: string, payload: unknown): void {
+    const queue = this.getOfflineMutationQueue();
+    const item: OfflineMutationItem = {
+      id: `${Date.now()}-${Math.random().toString(36).slice(2, 7)}`,
+      action,
+      uid,
+      payload,
+      timestamp: new Date().toISOString(),
+    };
+    queue.push(item);
+    this.saveOfflineMutationQueue(queue);
+  },
+
+  async processOfflineMutationQueue(uid: string): Promise<number> {
+    const queue = this.getOfflineMutationQueue();
+    if (queue.length === 0 || !navigator.onLine) return 0;
+
+    const remaining: OfflineMutationItem[] = [];
+    let syncedCount = 0;
+
+    for (const item of queue) {
+      if (item.uid !== uid) {
+        remaining.push(item);
+        continue;
+      }
+      try {
+        switch (item.action) {
+          case 'set_bookmark':
+            await this.syncBookmarkToCloud(uid, item.payload as BookmarkItem);
+            break;
+          case 'delete_bookmark':
+            await this.deleteBookmarkFromCloud(uid, (item.payload as { verseKey: string }).verseKey);
+            break;
+          case 'set_highlight':
+            await this.syncHighlightToCloud(uid, item.payload as HighlightItem);
+            break;
+          case 'delete_highlight':
+            await this.deleteHighlightFromCloud(uid, (item.payload as { verseKey: string }).verseKey);
+            break;
+          case 'set_note':
+            await this.syncNoteToCloud(uid, item.payload as AyahNoteItem);
+            break;
+          case 'delete_note':
+            await this.deleteNoteFromCloud(uid, (item.payload as { verseKey: string }).verseKey);
+            break;
+          case 'set_read_later':
+            await this.syncReadLaterToCloud(uid, item.payload as ReadLaterItem);
+            break;
+          case 'delete_read_later':
+            await this.deleteReadLaterFromCloud(uid, (item.payload as { verseKey: string }).verseKey);
+            break;
+          case 'set_routine_log':
+            await this.syncRoutineLogToCloud(uid, item.payload as RoutineLogItem);
+            break;
+          case 'save_workspace':
+            await this.saveCloudWorkspaceDoc(uid, item.payload as GuestWorkspace);
+            break;
+        }
+        syncedCount++;
+      } catch {
+        remaining.push(item);
+      }
+    }
+
+    this.saveOfflineMutationQueue(remaining);
+    return syncedCount;
   },
 };

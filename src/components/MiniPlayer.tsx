@@ -106,21 +106,37 @@ export const MiniPlayer: React.FC = () => {
         <button
           type="button"
           onClick={() => setActiveTab('listen')}
-          className="min-w-0 min-h-[44px] flex-1 text-left px-1 rounded-lg hover:bg-[var(--bg-subtle)]/60 transition-colors"
+          className="min-w-0 min-h-[44px] flex-1 text-left px-1 rounded-lg hover:bg-[var(--bg-subtle)]/60 transition-colors flex items-center justify-between gap-2"
         >
-          <p className="text-xs font-semibold text-[var(--text-primary)] truncate">
-            {audioState.surahName} · Ayah {audioState.ayahNumber}
-          </p>
-          <p className="text-[11px] text-[var(--text-muted)] truncate tabular-nums">
-            {audioState.isLoading
-              ? t.listen.loadingAudio
-              : audioState.playingTranslationPhase
-              ? t.listen.playingMeaningPhase
-              : audioState.isPlaying
-              ? t.listen.statusPlaying
-              : t.listen.statusPaused}{' '}
-            · {currentSpeed}x
-          </p>
+          <div className="min-w-0">
+            <p className="text-xs font-semibold text-[var(--text-primary)] truncate">
+              {audioState.surahName} · Ayah {audioState.ayahNumber}
+            </p>
+            <p className="text-[11px] text-[var(--text-muted)] truncate tabular-nums">
+              {audioState.isLoading
+                ? t.listen.loadingAudio
+                : audioState.playingTranslationPhase
+                ? t.listen.playingMeaningPhase
+                : audioState.isPlaying
+                ? t.listen.statusPlaying
+                : t.listen.statusPaused}{' '}
+              · {currentSpeed}x
+            </p>
+          </div>
+          <div className="flex items-center gap-0.5 h-4 px-1 shrink-0" aria-hidden="true">
+            {[35, 75, 50, 90, 60].map((h, i) => (
+              <span
+                key={i}
+                className={`w-0.5 rounded-full bg-[var(--accent-primary)] transition-all ${
+                  audioState.isPlaying ? 'animate-pulse' : 'opacity-30'
+                }`}
+                style={{
+                  height: audioState.isPlaying ? `${Math.max(25, Math.random() * 75 + 25)}%` : '30%',
+                  animationDuration: `${0.3 + i * 0.12}s`,
+                }}
+              />
+            ))}
+          </div>
         </button>
 
         <div className="flex items-center gap-1 shrink-0">

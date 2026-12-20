@@ -1,7 +1,8 @@
 import React, { useMemo, useState } from 'react';
-import { ArrowUpRight, Bell, CalendarDays, Check, CheckCircle2, Clock, Trash2 } from 'lucide-react';
+import { ArrowUpRight, Bell, CalendarDays, Check, CheckCircle2, Clock, Trash2, Search, Download, Bookmark } from 'lucide-react';
 import { useApp } from '../contexts/AppContext';
 import { getUiStrings } from '../i18n/translations';
+import { storageService } from '../services/storageService';
 import {
   buildLast30DaysActivity,
   calculateKhatamPercentage,
@@ -24,6 +25,7 @@ export const RoutineView: React.FC = () => {
     pushToast,
   } = useApp();
   const [studyFilter, setStudyFilter] = useState<'all' | AyahStudyStatus>('all');
+  const [searchQuery, setSearchQuery] = useState('');
   const todayKey = getTodayDateKey();
   const [selectedDateKey, setSelectedDateKey] = useState<string>(todayKey);
 
@@ -85,6 +87,20 @@ export const RoutineView: React.FC = () => {
       {status === 'welcome_back' && (
         <div className="rounded-2xl border border-[var(--border-hairline)] bg-[var(--accent-soft)] p-4 text-sm text-[var(--accent-text)]">
           {t.routine.welcomeBackMessage}
+        </div>
+      )}
+
+      {workspace.routine.currentStreak >= 3 && (
+        <div className="rounded-2xl border border-emerald-500/40 bg-emerald-50/70 dark:bg-emerald-950/40 p-4 flex items-center gap-3">
+          <div className="text-2xl">🌟</div>
+          <div>
+            <p className="text-xs font-bold text-emerald-800 dark:text-emerald-200">
+              Masha'Allah! {workspace.routine.currentStreak}-Day Streak Milestone Reached!
+            </p>
+            <p className="text-[11px] text-emerald-700/80 dark:text-emerald-300/80">
+              May Allah accept your consistency and increase you in beneficial knowledge.
+            </p>
+          </div>
         </div>
       )}
 

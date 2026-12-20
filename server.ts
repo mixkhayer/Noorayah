@@ -296,6 +296,58 @@ async function startServer(): Promise<void> {
     });
   });
 
+  app.post('/api/ai-assistant', async (req, res) => {
+    if (!ttsAi) {
+      res.status(503).json({
+        error: 'AI Assistant service is not configured on the server.',
+        code: 'AI_UNAVAILABLE',
+      });
+      return;
+    }
+
+    const prompt = typeof req.body?.prompt === 'string' ? req.body.prompt.trim().slice(0, 2000) : '';
+    const language = typeof req.body?.language === 'string' ? req.body.language.trim() : 'en';
+
+    if (!prompt) {
+      res.status(400).json({ error: 'Prompt is required.', code: 'EMPTY_PROMPT' });
+      return;
+    }
+
+    try {
+      const interaction = await ttsAi.interactions.create({
+        model: 'gemini-4-hydrogen',
+        input: prompt,
+        system_instruction: `You are Noorayah AI, an expert, respectful, and scholarly Quranic study assistant. Provide concise, accurate, and inspiring reflections and answers in ${
+          language === 'bn' ? 'Bengali (বাংলা)' : 'English'
+        }, focusing strictly on Quranic themes, tawhid, patience, and good character. Never alter Quranic Arabic text.`,
+      });
+
+      let fullOutput = '';
+      for (const step of interaction.steps || []) {
+        if (step.type === 'model_output') {
+          const textPart = step.content?.find((c) => c.type === 'text');
+          if (textPart && textPart.text) {
+            fullOutput += textPart.text;
+          }
+        }
+      }
+
+      if (!fullOutput) {
+        fullOutput =
+          interaction.output_text ||
+          (language === 'bn' ? 'দুঃখিত, কোনো উত্তর পাওয়া যায়নি।' : 'No response generated.');
+      }
+
+      res.json({ response: fullOutput });
+    } catch (err) {
+      console.warn('[AI Assistant Error]', err instanceof Error ? err.message : err);
+      res.status(502).json({
+        error: 'Unable to reach AI assistant right now.',
+        code: 'AI_FAILED',
+      });
+    }
+  });
+
   app.get('/healthz', (_req, res) => {
     res.status(200).json({
       ok: true,

@@ -31,6 +31,9 @@ const MethodologyModal = lazy(() =>
 const AdminSourcesModal = lazy(() =>
   import('./components/AdminSourcesModal').then((m) => ({ default: m.AdminSourcesModal }))
 );
+const AIAssistantDrawer = lazy(() =>
+  import('./components/AIAssistantDrawer').then((m) => ({ default: m.AIAssistantDrawer }))
+);
 
 const ScreenSkeleton: React.FC = () => (
   <div className="mx-auto max-w-5xl space-y-4 animate-pulse py-2" aria-label="Loading screen">

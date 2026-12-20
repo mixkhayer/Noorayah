@@ -1,14 +1,63 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" fill="none">
   <defs>
-    <linearGradient id="bg" x1="0" y1="0" x2="512" y2="512" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#0F5C4D" />
-      <stop offset="100%" stop-color="#0A4136" />
+    <linearGradient id="goldGrad" x1="128" y1="64" x2="384" y2="448" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFEFA6" />
+      <stop offset="50%" stop-color="#D4AF37" />
+      <stop offset="100%" stop-color="#AA7C11" />
     </linearGradient>
+    <linearGradient id="tealGlow" x1="256" y1="0" x2="256" y2="512" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#2DD4BF" stop-opacity="0.3" />
+      <stop offset="100%" stop-color="#0F5C4D" stop-opacity="0.8" />
+    </linearGradient>
+    <filter id="glow" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="8" result="blur" />
+      <feComposite in="SourceGraphic" in2="blur" operator="over" />
+    </filter>
   </defs>
-  <rect width="512" height="512" rx="112" fill="url(#bg)" />
-  <g stroke="#F7F4EA" stroke-width="20" stroke-linejoin="round" fill="none">
-    <rect x="136" y="136" width="240" height="240" rx="8" />
-    <rect x="136" y="136" width="240" height="240" rx="8" transform="rotate(45 256 256)" />
+
+  {/* Outer Arch / Mihrab Frame */}
+  <path
+    d="M256 48C176 48 112 112 112 192v192c0 16 12 28 28 28h232c16 0 28-12 28-28V192c0-80-64-144-144-144z"
+    fill="url(#tealGlow)"
+    stroke="url(#goldGrad)"
+    stroke-width="12"
+    stroke-linejoin="round"
+  />
+
+  {/* Crescent Moon & Star at top */}
+  <path
+    d="M256 76c14 0 27 4 38 11-16 4-27 19-27 36 0 17 11 32 27 36-11 7-24 11-38 11-22 0-40-18-40-40s18-40 40-40z"
+    fill="url(#goldGrad)"
+    filter="url(#glow)"
+  />
+  <circle cx="310" cy="98" r="6" fill="url(#goldGrad)" />
+
+  {/* Open Holy Quran Book */}
+  <g transform="translate(0, 30)">
+    {/* Left Page */}
+    <path
+      d="M256 220C210 190 140 180 84 200v160c56-20 126-10 172 20V220z"
+      fill="#0B473B"
+      stroke="url(#goldGrad)"
+      stroke-width="8"
+      stroke-linejoin="round"
+    />
+    {/* Right Page */}
+    <path
+      d="M256 220c46-30 116-40 172-20v160c-56-20-126-10-172 20V220z"
+      fill="#0B473B"
+      stroke="url(#goldGrad)"
+      stroke-width="8"
+      stroke-linejoin="round"
+    />
+    {/* Center Spine */}
+    <line x1="256" y1="220" x2="256" y2="400" stroke="url(#goldGrad)" stroke-width="10" stroke-linecap="round" />
   </g>
-  <path d="M278 190c-36 8-62 40-62 78 0 44 36 80 80 80 20 0 38-7 52-19-12 5-25 8-39 8-48 0-86-39-86-86 0-27 12-51 31-67 8-7 16-12 24 6z" fill="#F7F4EA" />
+
+  {/* Golden Glowing Letter 'N' / Audio Wave Crest */}
+  <path
+    d="M210 260v100h24v-60l64 60h24V260h-24v60l-64-60h-24z"
+    fill="url(#goldGrad)"
+    filter="url(#glow)"
+  />
 </svg>

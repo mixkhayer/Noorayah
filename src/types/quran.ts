@@ -496,3 +496,21 @@ export interface QiratVideo {
   qariVerified?: boolean;
 }
 
+export interface OfflineMutationItem {
+  id: string;
+  action:
+    | 'set_bookmark'
+    | 'delete_bookmark'
+    | 'set_highlight'
+    | 'delete_highlight'
+    | 'set_note'
+    | 'delete_note'
+    | 'set_read_later'
+    | 'delete_read_later'
+    | 'set_routine_log'
+    | 'save_workspace';
+  uid: string;
+  payload: unknown;
+  timestamp: string;
+}
+
